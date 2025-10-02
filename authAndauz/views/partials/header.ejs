@@ -1,0 +1,29 @@
+<header class="bg-white/80 shadow-md px-6 py-4 flex items-center justify-between mb-6">
+  <div class="flex items-center gap-4">
+    <a href="/" class="text-2xl font-bold text-blue-700 hover:text-blue-900 transition-colors">AuzStay</a>
+  </div>
+  <nav class="flex items-center gap-4">
+    <% if (isLoggedIn) { %>
+      <% if (user && user.userType==='guest') { %>
+      <a href="/bookings" class="text-gray-700 hover:text-blue-600 font-medium transition">Bookings</a>
+      <a href="/favourity" class="text-gray-700 hover:text-blue-600 font-medium transition">Favourites</a>
+      <a href="/resrve" class="text-gray-700 hover:text-blue-600 font-medium transition">Reserve</a>
+      <a href="/home-list" class="text-gray-700 hover:text-blue-600 font-medium transition">Home List</a>
+      <%} else { %>
+      <a href="/host/hth" class="text-gray-700 hover:text-blue-600 font-medium transition">Admin Home</a>
+      <a href="/host/add-home" class="text-gray-700 hover:text-blue-600 font-medium transition">Add Home</a>
+        <%} %>
+      <form action="/logout" method="POST" class="inline">
+        <button type="submit" id="akhu" class="ml-2 px-4 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 transition font-semibold">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/login" class="text-gray-700 hover:text-blue-600 font-medium transition">Log In</a>
+      <a href="/signUp" class="text-gray-700 hover:text-blue-600 font-medium transition">Sign Up</a>
+    <% } %>
+    <a href="/" class="ml-2 text-gray-500 hover:text-blue-500 transition">Home</a>
+  </nav>
+</header>
+
+<h1 class="text-center text-2xl font-semibold text-blue-800 mb-8"><%= heading %></h1>
+
+

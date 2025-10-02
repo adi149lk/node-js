@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+</head>
+<body class="bg-gradient-to-br from-blue-100 via-white to-blue-200 min-h-screen">
+  <%- include('../partials/header') %>
+  <main class="container mx-auto px-4 py-10">
+    <section class="max-w-3xl mx-auto bg-white/95 rounded-2xl shadow-2xl border border-blue-100 p-8 flex flex-col md:flex-row gap-10">
+      <div class="flex-shrink-0 flex justify-center items-center">
+        <% if (home.photo) { %>
+          <img src="<%= home.photo %>" alt="Photo of <%= home.username %>" class="rounded-xl w-72 h-56 object-cover shadow-lg border border-blue-200" loading="lazy">
+        <% } else { %>
+          <div class="w-72 h-56 flex items-center justify-center bg-blue-50 rounded-xl border border-blue-200 text-blue-400 text-2xl font-bold">
+            No Image
+          </div>
+        <% } %>
+      </div>
+      <div class="flex-1 flex flex-col justify-between">
+        <header>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-3xl font-bold text-blue-700">$<%= home.prize %></span>
+            <span class="flex items-center text-yellow-500 font-semibold text-lg" title="Rating">
+              <svg class="w-6 h-6 mr-1" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 15l-5.878 3.09 1.122-6.545L.488 6.91l6.564-.955L10 0l2.948 5.955 6.564.955-4.756 4.635 1.122 6.545z"/>
+              </svg>
+              <%= home.rating %>
+            </span>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-gray-800 mb-2"><%= home.username %></h1>
+          <p class="text-gray-600 mb-4"><i class="fas fa-map-marker-alt mr-1"></i><%= home.location %></p>
+        </header>
+        <section class="mb-4">
+          <h2 class="text-lg font-semibold text-blue-600 mb-1">Description</h2>
+          <p class="text-gray-700"><%= home.description %></p>
+        </section>
+        <div class="flex items-center gap-4 mt-6">
+          <%- include('../partials/fav', { home: home }) %>
+          <a href="/book/<%= home._id %>" aria-label="Book this home">
+            <button class="bg-blue-600 text-white px-7 py-2.5 rounded-lg hover:bg-blue-700 transition font-semibold shadow focus:outline-none focus:ring-2 focus:ring-blue-400">
+              Book Now
+            </button>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html> 

@@ -1,0 +1,19 @@
+<%- include('../partials/head')%>
+</head>
+<body>
+   <%- include('../partials/header')%>
+  <form action="/host/<%= editing ? "edit" : "add-home" %>" method="POST" class="form">
+    <div class="input">
+    <input type="hidden" name="id" value="<%=editing ? home.id:'' %>">
+    <input type="text" name="username" placeholder="enter house name" id="i" value="<%= editing ?home.username:''%>"  />
+    <input type="text" name="prize" placeholder="enter prize" id="i" value="<%= editing ? home.prize:''%>"  />
+    <input type="text" name="location" placeholder="location" id="i" value="<%= editing ? home.location:'' %>"  />
+    <input type="text" name="rating" placeholder="rating" id="i" value="<%= editing ? home.rating :'' %>"  />
+    <input type="text" name="photo" placeholder="enter photo url" id="i" value="<%= editing ?home.photo:''%>"  />
+    <input type="submit" value="<%=editing? "update":"submit" %>" class="submit" />
+    </div>
+
+  </form>
+  
+</body>
+</html>

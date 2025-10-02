@@ -1,0 +1,30 @@
+<%- include('../partials/head')%>
+</head>
+<body>
+<%- include('../partials/header')%>
+ <div class="upper-container">
+        <div class="inner-conatainer">
+            <div class="img">
+              <img src= "<%= home.photoUrl %>" alt="photo" width="157" height="138"  >
+            </div>
+            <div class="msg">
+                <p><%= home.prize %></p> <p><%= home.rating %></p></div>
+                <div class="md">
+                    <h2><%= home.username %></h2><BR><BR>
+                    <p> <%= home.location %></h3>
+                </div>
+                  <div class="btn">
+                 
+                  
+                   <%- include('../partials/fav')%>
+                  
+                 
+                  
+                </div>
+                
+               
+            </div>
+
+        </div>
+</body>
+</html>
