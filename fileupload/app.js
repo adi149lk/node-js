@@ -22,7 +22,7 @@ const errController=require('./controllers/err');
 // })
 
 //core module
-const dbPath="mongodb+srv://root:root@adityq.sdokmh4.mongodb.net/airbnb?retryWrites=true&w=majority&appName=adityq";
+const dbPath="q";
 const path=require('path');
 
 
