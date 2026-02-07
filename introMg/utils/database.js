@@ -8,7 +8,7 @@
 // module.exports=pool.promise();
 const mongodb=require('mongodb');
 const mongoClient=mongodb.MongoClient;
-const url="mongodb+srv://root:root@adityq.sdokmh4.mongodb.net/?retryWrites=true&w=majority&appName=adityq";
+const url="mo";
 
 let _db;
 const mongoConnect=(callback)=>{
